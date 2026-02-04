@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<meta charset="UTF-8">
+<title>Us❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#12001f,#2a003f,#4a005f,#ff6ec7);
+overflow-x:hidden;
+color:#f5f5f5;
+}
+
+/* floating hearts */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:floatUp 6s linear infinite;
+opacity:0.8;
+pointer-events:none;
+z-index:0;
+}
+@keyframes floatUp{
+0%{transform:translateY(0) scale(1);opacity:1;}
+100%{transform:translateY(-110vh) scale(1.6);opacity:0;}
+}
+
+/* glowing blobs */
+.blob{
+position:fixed;
+width:340px;
+height:340px;
+background:radial-gradient(circle,#ff6ec7,#8a2be2);
+filter:blur(110px);
+opacity:.35;
+z-index:-1;
+animation:move 20s infinite alternate ease-in-out;
+}
+.b1{top:-100px;left:-100px}
+.b2{bottom:-100px;right:-100px}
+@keyframes move{
+to{transform:translate(140px,-120px)}
+}
+
+/* sections */
+.section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+animation:fadeIn 1.6s ease forwards;
+}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(50px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+#typing{
+font-size:32px;
+max-width:760px;
+line-height:1.7;
+letter-spacing:.5px;
+font-family:'Playfair Display',serif;
+}
+
+.counter{
+margin-top:18px;
+font-size:22px;
+color:#ffd6f5;
+}
+
+/* buttons */
+.btn{
+margin-top:32px;
+padding:16px 42px;
+border:none;
+border-radius:60px;
+background:linear-gradient(135deg,#ff9ad5,#ff6ec7,#c77dff);
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 25px rgba(255,110,199,.6);
+transition:.4s ease;
+}
+.btn:hover{
+transform:scale(1.12);
+box-shadow:0 0 45px rgba(255,110,199,.9);
+}
+
+/* gallery */
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:26px;
+max-width:920px;
+width:95%;
+margin-top:30px;
+}
+
+.memory{
+position:relative;
+overflow:hidden;
+border-radius:26px;
+cursor:pointer;
+box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+.memory img{
+width:100%;
+transition:.7s ease;
+filter:brightness(.95) saturate(1.1);
+}
+.memory:hover img{
+transform:scale(1.18);
+filter:brightness(1.05) saturate(1.25);
+}
+.memory span{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+padding:18px;
+background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+color:white;
+font-size:16px;
+opacity:0;
+transition:.5s;
+}
+.memory:hover span{opacity:1}
+
+/* overlay */
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(10,10,30,.85);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:10;
+}
+.overlay-box{
+background:linear-gradient(135deg,#3b0a57,#7b2cbf,#ff6ec7);
+padding:34px;
+border-radius:26px;
+max-width:540px;
+text-align:center;
+color:#fff;
+font-size:20px;
+font-family:'Playfair Display',serif;
+box-shadow:0 20px 50px rgba(0,0,0,.6);
+animation:zoom .45s ease;
+}
+@keyframes zoom{
+from{transform:scale(.65);opacity:0}
+to{transform:scale(1);opacity:1}
+}
+
+/* final */
+#final{
+background:linear-gradient(135deg,#ff6ec7,#9d4edd,#240046);
+display:none;
+color:white;
+}
+#final h1{
+font-size:40px;
+font-family:'Playfair Display',serif;
+}
+
+#letter{
+font-size:21px;
+line-height:1.75;
+max-width:720px;
+}
+</style>
+</head>
+
+<body>
+<div id="lockScreen" style="
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:linear-gradient(135deg,#12001f,#4a005f,#ff6ec7);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+color:white;
+text-align:center;
+padding:20px;
+">
+
+<h2 style="font-family:'Playfair Display',serif;font-size:32px;">
+Enter Password 
+</h2>
+
+<input type="password" id="passInput" placeholder="Password"
+style="
+margin-top:20px;
+padding:14px 20px;
+border-radius:30px;
+border:none;
+font-size:18px;
+outline:none;
+width:260px;
+text-align:center;
+">
+
+<button onclick="checkPass()" style="
+margin-top:25px;
+padding:14px 40px;
+border:none;
+border-radius:40px;
+font-size:18px;
+background:#ff6ec7;
+color:white;
+cursor:pointer;
+">
+Unlock 🔓
+</button>
+
+<p id="wrong" style="margin-top:15px;color:#ffd6f5;"></p>
+
+</div>
+
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<div class="section" id="intro">
+<div id="typing"></div>
+<div class="counter" id="counter"></div>
+<button class="btn" onclick="goGallery()">Click💞</button>
+</div>
+
+<div class="section" id="gallery" style="display:none">
+<div class="gallery">
+<div class="memory" onclick="openNote('The day everything changed ❤️')"><img src="pic1.jpeg"><span>The beginning ❤️</span></div>
+<div class="memory" onclick="openNote('Still my safest place 🥹')"><img src="pic2.jpeg"><span>My comfort 🫂</span></div>
+<div class="memory" onclick="openNote('Laughing with you feels like home 😄')"><img src="pic3.jpeg"><span>Our laughs 😄</span></div>
+<div class="memory" onclick="openNote('I’d choose you in every lifetime 💕')"><img src="pic4.jpeg"><span>Forever choice 💍</span></div>
+<div class="memory" onclick="openNote('Every moment with you is special 💖')"><img src="pic5.jpeg"><span>My Home✨</span></div>
+<div class="memory" onclick="openNote('With you, even silence feels beautiful 🫶')"><img src="pic6.jpeg"><span>Just us 🤍</span></div>
+</div>
+<button class="btn" onclick="goFinal()">Forever❤️</button>
+</div>
+
+<div class="section" id="final">
+<h1>I don’t want a future without you</h1>
+
+<div id="letter">
+<p>
+<div style="font-family:'Playfair Display', Georgia, serif; color:#f2f2f2; line-height:1.8; font-size:18px;">
+
+<strong>Happy 2nd  Year Anniversary, My Sweetu ❤️</strong><br><br>
+
+I’ll choose you even on the days you make me mad.<br>
+My love for you will never fade just because we’re angry.<br>
+I know we’ll fight.<br>
+We’ll get frustrated.<br>
+We may stop talking for hours or even days.<br>
+But still, I’ll choose to fight the battles of life and love only with you, because you’re the one who changed my life for the better.<br>
+I’ll always choose you and keep choosing you every single day.<br>
+I love you, and I’ll continue to love you even on the bad days that lie ahead of us.<br>
+<strong>My man 🤍</strong><br>
+When I look at you, I see so much more than just the love of my life.<br>
+I see strength.<br>
+I see patience.<br>
+I see a man who gives his all, even on the hardest days.<br>
+I see how hard you work, how much you carry, and how you still show up with love.<br>
+I see you.<br>
+I respect you.<br>
+I believe in you.<br>
+I’ve got your back always.<br>
+And I hope you never forget how deeply I love and appreciate you.<br>
+I love you more than my mind can define.<br>
+I love listening to you.<br>
+I love looking at you.<br>
+I love learning about you and learning from you.<br>
+I love thinking about all the wonderful things I love about you.<br>
+I love how strong you are.<br>
+I love how much you love me.<br>
+I love that this kind of love exists.<br>
+I love loving you.<br>
+I love that I’m yours.<br>
+I love that you’re mine.<br>
+Beyond that, nothing else really matters to me  just you.<br>
+I love talking to you.<br>
+I love joking with you.<br>
+I love being with you.<br>
+I love laughing with you.<br>
+I love being in love with you.<br>
+I love everything about you.<br>
+I love you more everyday<br>
+I love you to the moon and back<br>
+You’re the only one my heart wants.<br>
+There’s only one man whose hand feels like home.<br>
+One forehead kiss that feels like this is the one I missed 💑<br>
+Two years ago, we chose each other.<br>
+Through laughs, tears, fights, silences, and endless memories,<br>
+we never stopped choosing us.<br>
+You are my comfort, my strength, my safe place.<br>
+With you, even ordinary days feel special ✨<br>
+Still holding hands.<br>
+Still in love.<br>
+Still choosing you every single day.<br><br>
+
+<strong>Happy 2 Years of Us ❤️</strong><br>
+<strong>My forever.</strong>
+
+
+
+<div class="overlay" id="overlay" onclick="closeNote()">
+<div class="overlay-box" id="overlayText"></div>
+</div>
+
+<script>
+const correctPassword = "Jara502";  // ✅ tumhara password
+
+function checkPass(){
+  const input = document.getElementById("passInput").value;
+  if(input === correctPassword){
+    document.getElementById("lockScreen").style.display = "none";
+  } else {
+    document.getElementById("wrong").innerText = "Wrong password 💔 Try again";
+  }
+}
+const typing=document.getElementById("typing");
+const text=`5 February 2024
+We met,
+we stayed,
+we became us ❤️`;
+let i=0;
+(function typeText(){
+if(i<text.length){
+typing.innerHTML+=text[i]==="\n"?"<br>":text[i];
+i++;setTimeout(typeText,70);
+}})();
+
+
+function goGallery(){intro.style.display="none";gallery.style.display="flex";}
+function goFinal(){gallery.style.display="none";final.style.display="flex";}
+function openNote(msg){overlay.style.display="flex";overlayText.innerHTML=msg;}
+function closeNote(){overlay.style.display="none";}
+
+/* floating hearts JS */
+const hearts=["💗","💖","💕","💘","💝","❤️"];
+setInterval(()=>{
+const h=document.createElement("div");
+h.className="heart";
+h.innerText=hearts[Math.floor(Math.random()*hearts.length)];
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(18+Math.random()*18)+"px";
+h.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),8000);
+},500);
+</script>
+
+</body>
+</html>
